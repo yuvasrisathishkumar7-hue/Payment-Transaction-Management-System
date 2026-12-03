@@ -1,0 +1,32 @@
+
+-- 4. PAYMENT INSERTION QUERIES
+
+-- STEP 1: SELECT DATABASE
+USE ecommerce_data_base;
+
+-- STEP 2: INSERT PAYMENT RECORDS
+INSERT INTO Payment
+(Payment_ID, Order_ID, Payment_Date, Payment_Mode,
+ Payment_Status, Transaction_Amount)
+VALUES
+('P101', 5001, '2026-11-25', 'UPI', 'Success', 2500.00),
+('P102', 5002, '2026-11-25', 'Credit Card', 'Failed', 4500.00),
+('P103', 5003, '2026-11-26', 'Debit Card', 'Success', 3000.00);
+
+-- STEP 3: DISPLAY ALL PAYMENT RECORDS
+SELECT * FROM Payment;
+
+-- STEP 4: DISPLAY PAYMENT DETAILS BY PAYMENT ID
+SELECT *
+FROM Payment
+WHERE Payment_ID = 'P101';
+
+-- STEP 5: DISPLAY PAYMENT DETAILS FOR A SPECIFIC ORDER
+SELECT *
+FROM Payment
+WHERE Order_ID = 5003;
+
+-- STEP 6: DISPLAY PAYMENT RECORDS IN DATE ORDER
+SELECT *
+FROM Payment
+ORDER BY Payment_Date;
